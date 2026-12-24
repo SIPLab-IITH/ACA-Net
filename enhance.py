@@ -3,14 +3,13 @@
 
 Enhance a single file:
 
-    python enhance.py --model pre_trained_checkpoints/non-causal/Valentini/acanet_m.pt noisy.wav enhanced.wav
+    python enhance.py --model pre_trained_checkpoints/Valentini/acanet_m.pt noisy.wav enhanced.wav
 
 Enhance every .wav in a directory:
 
-    python enhance.py --model pre_trained_checkpoints/non-causal/Valentini/acanet_m.pt --in-dir noisy/ --out-dir enhanced/
+    python enhance.py --model pre_trained_checkpoints/Valentini/acanet_m.pt --in-dir noisy/ --out-dir enhanced/
 
-The models operate on 16 kHz mono audio. The same command works for the causal
-and the non-causal models; the model file is fully self-contained.
+The models operate on 16 kHz mono audio. The model file is fully self-contained.
 """
 
 import argparse
