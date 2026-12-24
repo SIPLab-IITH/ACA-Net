@@ -10,20 +10,20 @@ speech. The full training and evaluation scripts will be released upon publicati
 ## Models
 
 Five configurations are provided — XT, T, S, M, and L (increasing in size and
-quality) — in causal and non-causal versions, trained on VoiceBank+DEMAND and on
-DNS-2020:
+quality) trained on VoiceBank+DEMAND and DNS-2020:
 
 ```
 pre_trained_checkpoints/
-├── non-causal/
-│   ├── Valentini/   acanet_xt.pt  acanet_t.pt  acanet_s.pt  acanet_m.pt  acanet_l.pt
-│   └── DNS/         acanet_m.pt   acanet_l.pt
-└── causal/
-    └── Valentini/   acanet_xt.pt  acanet_t.pt  acanet_s.pt  acanet_m.pt  acanet_l.pt
+├── Valentini/
+│   ├── acanet_xt.pt
+│   ├── acanet_t.pt
+│   ├── acanet_s.pt
+│   ├── acanet_m.pt
+│   └── acanet_l.pt
+└── DNS/
+    ├── acanet_m.pt
+    └── acanet_l.pt
 ```
-
-The causal models use only past and current frames and have an algorithmic
-latency of 25 ms (the STFT window).
 
 ## Installation
 
@@ -38,13 +38,13 @@ Requires Python 3.8+ and PyTorch 2.0+.
 Enhance a single file:
 
 ```
-python enhance.py --model pre_trained_checkpoints/non-causal/Valentini/acanet_m.pt noisy.wav enhanced.wav
+python enhance.py --model pre_trained_checkpoints/Valentini/acanet_m.pt noisy.wav enhanced.wav
 ```
 
 Enhance every `.wav` in a directory:
 
 ```
-python enhance.py --model pre_trained_checkpoints/non-causal/Valentini/acanet_m.pt --in-dir noisy/ --out-dir enhanced/
+python enhance.py --model pre_trained_checkpoints/Valentini/acanet_m.pt --in-dir noisy/ --out-dir enhanced/
 ```
 
 Run on a GPU with `--device cuda`. The same command works for every model; pick a
